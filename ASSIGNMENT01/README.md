@@ -18,4 +18,4 @@ It uses a shared layout for the header,navigation and footer, styled with Bootst
 - Bootstrap 5
 
 ## Agentic AI Reflection
-> TODO
+Referencing copilot-instructions.md and copilot-context.md made Copilot's output match my project's actual structure and personal brand spec (colors, fonts) instead of just generating generic boilerplate. 
