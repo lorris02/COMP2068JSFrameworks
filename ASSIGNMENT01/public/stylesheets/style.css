@@ -5,7 +5,7 @@
   --accent: #4FD1C5;
   --accent-secondary: #F2A65A;
   --text: #E8EEF4;
-  --muted: #A8B8D8;;
+  --muted: #B0C7D9;
   --heading-font: 'Space Grotesk', sans-serif;
   --body-font: 'Inter', sans-serif;
   --mono-font: 'IBM Plex Mono', monospace;
@@ -14,10 +14,21 @@
 body {
   min-height: 100vh;
   margin: 0;
-  padding: 50px;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 20px;
   background-color: var(--bg);
   color: var(--text);
   font-family: var(--body-font);
+}
+
+.site-content {
+  flex: 1;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
 }
 
 .site-header {
@@ -68,12 +79,12 @@ body {
 }
 
 .project-spec {
-  background-color: rgba(10, 31, 51, 0.92);
+  background-color: rgba(15, 41, 66, 0.96);
   border: 1px solid rgba(79, 209, 197, 0.2);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
   background-size: 40px 40px;
 }
 
@@ -129,6 +140,10 @@ body {
 }
 
 .project-spec .card-text {
-  color: var(--muted);
+  color: #d4e6f0;
 }
 
+/* fix the footer at the bottom of the page */
+main.site-content {
+  flex: 1;
+}
