@@ -147,3 +147,21 @@ body {
 main.site-content {
   flex: 1;
 }
+
+.project-spec.card {
+  background-color: var(--surface);
+  border: 1px solid var(--grid);
+  color: var(--text);
+}
+
+.project-spec.card .card-body {
+  background-color: var(--surface);
+}
+
+.project-spec.card .card-text {
+  color: var(--text);
+}
+
+.project-spec.card .spec-value {
+  color: var(--text);
+}

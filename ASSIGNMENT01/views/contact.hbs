@@ -1,10 +1,49 @@
 <div class="container my-5">
   <h2>Contact Me</h2>
   <p>Got an idea, a project, or just want to talk shop? Reach out.</p>
-  <ul class="list-unstyled">
+  <div class="row g-5">
+    <div class="col-md-4">
+      <ul class="list-unstyled">
     <li><strong>Email:</strong> <a href="mailto:ilorijonathan947@gmail.com">ilorijonathan947@gmail.com</a></li>
     <li><strong>Phone:</strong> Available upon request</li>
     <li><strong>GitHub:</strong> <a href="https://github.com/lorris02" target="_blank">github.com/lorris02</a></li>
     <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/jonathanilori/" target="_blank">linkedin.com/in/jonathanilori</a></li>
   </ul>
+    </div>
+
+    <div class="col-md-8">
+      <div id="form-success" class="alert alert-success d-none">
+        Thanks for reaching out! I'll get back to you soon.
+      </div>
+      <div class="mb-3">
+        <label for="name" class="form-label">Name</label>
+        <input type="text" class="form-control" id="name" placeholder="Your name">
+      </div>
+      <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" class="form-control" id="email" placeholder="your@email.com">
+      </div>
+      <div class="mb-3">
+        <label for="message" class="form-label">Message</label>
+        <textarea class="form-control" id="message" rows="5" placeholder="What's on your mind?"></textarea>
+      </div>
+      <button class="btn btn-primary" onclick="handleSubmit()">Send Message</button>
+    </div>
+  </div>
 </div>
+
+<script>
+  function handleSubmit() {
+    var name = document.getElementById('name').value;
+    var email = document.getElementById('email').value;
+    var message = document.getElementById('message').value;
+    if (!name || !email || !message) {
+      alert('Please fill in all fields.');
+      return;
+    }
+    document.getElementById('form-success').classList.remove('d-none');
+    document.getElementById('name').value = '';
+    document.getElementById('email').value = '';
+    document.getElementById('message').value = '';
+  }
+</script>
