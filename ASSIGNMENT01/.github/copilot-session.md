@@ -69,6 +69,39 @@ Used IBM Plex Mono for metadata labels
 Applied the existing engineering palette and subtle grid-like card background
 These changes keep the page structure and routes intact while giving the project cards the requested technical sheet look.
 
+## My prompt sent to Copilot
+hey the site is live now,but i noticed a few issues:
+- the project cards text is barely visible, looks like the colors aren't 
+  working right against the background
+- there's weird spacing/padding around the whole page
+- the footer sometimes floats in the middle instead of staying at the bottom
+
+can you pls  take a look and fix these?
+
+## Copilot response
+Checking the current layout and stylesheet contents to pinpoint the visibility and spacing issues.
+
+Found the current issue: duplicated body rules plus no <main> wrapper, so footer can’t stay at page bottom. I’m tightening the page padding and making project cards more legible.
+
+Fixed the layout and styling issues in ASSIGNMENT01.
+
+What changed
+views/layout.hbs
+
+Wrapped {{{body}}} in <main class="site-content">
+This enables the footer to stay at the bottom when page content is short
+public/stylesheets/style.css
+
+Reduced body padding to 24px 20px
+Converted body to a flex column layout so content can grow and footer stays below
+Added .site-content { flex: 1; }
+Improved project card contrast with a slightly lighter card background
+Lightened project card text and fixed the muted color variable
+
+Result
+Project cards should now be more readable
+Page spacing is tighter and less oversized
+Footer should remain below the content instead of floating mid-page
 
 
 
