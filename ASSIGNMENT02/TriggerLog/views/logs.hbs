@@ -1,27 +1,40 @@
-<h1>All Entries</h1>
+<h1 class="mb-4">All Entries</h1>
 
 {{#if logs.length}}
-  {{#each logs}}
-    <div>
-      <h3>{{this.mealTime}} - {{this.date}}</h3>
-      <p><strong>Foods:</strong> 
-        {{#each this.foods}}
-          {{this.name}}{{#unless @last}}, {{/unless}}
-        {{/each}}
-      </p>
-      <p><strong>Symptoms:</strong>
-        {{#each this.symptoms}}
-          {{this.name}} ({{this.severity}}/10){{#unless @last}}, {{/unless}}
-        {{/each}}
-      </p>
-      {{#if this.notes}}
-        <p><strong>Notes:</strong> {{this.notes}}</p>
-      {{/if}}
-      <hr>
-    </div>
-  {{/each}}
+  <div class="row">
+    {{#each logs}}
+      <div class="col-md-6 mb-3">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title">{{this.mealTime}} - {{this.date}}</h5>
+            <p><strong>Foods:</strong> 
+              {{#each this.foods}}
+                <span class="badge bg-secondary">{{this.name}}</span>
+              {{/each}}
+            </p>
+            <p><strong>Symptoms:</strong>
+              {{#each this.symptoms}}
+                <span class="badge bg-warning text-dark">{{this.name}} ({{this.severity}}/10)</span>
+              {{/each}}
+            </p>
+            {{#if this.notes}}
+              <p><strong>Notes:</strong> {{this.notes}}</p>
+            {{/if}}
+            <div class="mt-2">
+              <a href="/logs/{{this._id}}/edit" class="btn btn-sm btn-primary">Edit</a>
+              <form action="/logs/{{this._id}}?_method=DELETE" method="POST" style="display:inline;">
+                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    {{/each}}
+  </div>
 {{else}}
-  <p>No entries yet. <a href="/logs/new">Create your first entry</a></p>
+  <div class="alert alert-info">
+    No entries yet. <a href="/logs/new">Create your first entry</a>
+  </div>
 {{/if}}
 
-<a href="/logs/new">Add New Entry</a>
+<a href="/logs/new" class="btn btn-primary">Add New Entry</a>
