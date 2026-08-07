@@ -7,8 +7,8 @@
   </div>
 
   <div>
-    <label>Meal Time:</label>
-    <select name="mealTime">
+    <label class="form-label">Meal Time:</label>
+    <select name="mealTime" class="form-select">
       <option value="Breakfast">Breakfast</option>
       <option value="Lunch">Lunch</option>
       <option value="Dinner">Dinner</option>
@@ -17,24 +17,24 @@
     </select>
   </div>
 
-  <div>
-    <label>Foods:</label>
-    <input type="text" name="foods[0][name]" placeholder="Food name">
-    <input type="text" name="foods[0][quantity]" placeholder="Quantity">
+  <div class="mb-3">
+    <label class="form-label">Foods:</label>
+    <input type="text" name="foods[0][name]" placeholder="Food name" class="form-control mb-2">
+    <input type="text" name="foods[0][quantity]" class="form-control" placeholder="Quantity">
   </div>
 
-  <div>
-    <label>Symptoms:</label>
+  <div class="mb-3">
+    <label class="form-label" >Symptoms:</label>
     <input type="text" name="symptoms[0][name]" placeholder="Symptom name">
-    <input type="number" name="symptoms[0][severity]" placeholder="Severity 1-10" min="1" max="10">
+    <input type="number" name="symptoms[0][severity]" class="form-control" placeholder="Severity 1-10" min="1" max="10">
   </div>
 
   <div>
-    <label>Notes:</label>
-    <textarea name="notes"></textarea>
+    <label class="form-label">Notes:</label>
+    <textarea name="notes" class="form-control" rows="3"></textarea>
   </div>
-
-  <button type="submit">Save</button>
+  <div>
+  <button type="submit" class="btn btn-primary">Save</button>
+  <a href="/logs" class="btn btn-secondary">Cancel</a>
+  </div>
 </form>
-
-<a href="/logs">Cancel</a>
