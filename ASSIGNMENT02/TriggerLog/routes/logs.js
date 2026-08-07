@@ -35,4 +35,50 @@ router.post('/', async function(req, res, next) {
   }
 });
 
+// Show a single log entry
+router.get('/:id', async function(req, res, next) {
+  try {
+    var log = await Log.findById(req.params.id).lean();
+    res.render('log-detail', { 
+      title: 'Entry Details - TriggerLog',
+      log: log
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// Show edit form
+router.get('/:id/edit', async function(req, res, next) {
+  try {
+    var log = await Log.findById(req.params.id).lean();
+    res.render('log-form', { 
+      title: 'Edit Entry - TriggerLog',
+      log: log
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// Update a log entry
+router.put('/:id', async function(req, res, next) {
+  try {
+    await Log.findByIdAndUpdate(req.params.id, req.body);
+    res.redirect('/logs');
+  } catch (err) {
+    next(err);
+  }
+});
+
+// Delete a log entry
+router.delete('/:id', async function(req, res, next) {
+  try {
+    await Log.findByIdAndDelete(req.params.id);
+    res.redirect('/logs');
+  } catch (err) {
+    next(err);
+  }
+});
+
 module.exports = router;
