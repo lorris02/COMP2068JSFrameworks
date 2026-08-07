@@ -1,0 +1,27 @@
+<h1>All Entries</h1>
+
+{{#if logs.length}}
+  {{#each logs}}
+    <div>
+      <h3>{{this.mealTime}} - {{this.date}}</h3>
+      <p><strong>Foods:</strong> 
+        {{#each this.foods}}
+          {{this.name}}{{#unless @last}}, {{/unless}}
+        {{/each}}
+      </p>
+      <p><strong>Symptoms:</strong>
+        {{#each this.symptoms}}
+          {{this.name}} ({{this.severity}}/10){{#unless @last}}, {{/unless}}
+        {{/each}}
+      </p>
+      {{#if this.notes}}
+        <p><strong>Notes:</strong> {{this.notes}}</p>
+      {{/if}}
+      <hr>
+    </div>
+  {{/each}}
+{{else}}
+  <p>No entries yet. <a href="/logs/new">Create your first entry</a></p>
+{{/if}}
+
+<a href="/logs/new">Add New Entry</a>

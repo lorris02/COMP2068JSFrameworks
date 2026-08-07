@@ -1,0 +1,40 @@
+<h1>{{#if log}}Edit{{else}}New{{/if}} Entry</h1>
+
+<form action="/logs{{#if log}}/{{log._id}}?_method=PUT{{/if}}" method="POST">
+  <div>
+    <label>Date:</label>
+    <input type="date" name="date" value="{{#if log}}{{log.date}}{{/if}}">
+  </div>
+
+  <div>
+    <label>Meal Time:</label>
+    <select name="mealTime">
+      <option value="Breakfast">Breakfast</option>
+      <option value="Lunch">Lunch</option>
+      <option value="Dinner">Dinner</option>
+      <option value="Snack">Snack</option>
+      <option value="Other">Other</option>
+    </select>
+  </div>
+
+  <div>
+    <label>Foods:</label>
+    <input type="text" name="foods[0][name]" placeholder="Food name">
+    <input type="text" name="foods[0][quantity]" placeholder="Quantity">
+  </div>
+
+  <div>
+    <label>Symptoms:</label>
+    <input type="text" name="symptoms[0][name]" placeholder="Symptom name">
+    <input type="number" name="symptoms[0][severity]" placeholder="Severity 1-10" min="1" max="10">
+  </div>
+
+  <div>
+    <label>Notes:</label>
+    <textarea name="notes"></textarea>
+  </div>
+
+  <button type="submit">Save</button>
+</form>
+
+<a href="/logs">Cancel</a>
