@@ -1,0 +1,44 @@
+<h1 class="mb-4">Search Results</h1>
+
+<form action="/logs/search" method="GET" class="mb-4">
+  <div class="input-group">
+    <input type="text" name="q" class="form-control" placeholder="Search foods or symptoms..." value="{{query}}">
+    <button type="submit" class="btn btn-primary">Search</button>
+  </div>
+</form>
+
+{{#if query}}
+  <p>Showing results for: <strong>"{{query}}"</strong></p>
+  
+  {{#if results.length}}
+    <div class="row">
+      {{#each results}}
+        <div class="col-md-6 mb-3">
+          <div class="card">
+            <div class="card-body">
+              <h5>{{this.mealTime}} - {{this.date}}</h5>
+              <p><strong>Foods:</strong>
+                {{#each this.foods}}
+                  <span class="badge bg-secondary">{{this.name}}</span>
+                {{/each}}
+              </p>
+              <p><strong>Symptoms:</strong>
+                {{#each this.symptoms}}
+                  <span class="badge bg-warning text-dark">{{this.name}} ({{this.severity}}/10)</span>
+                {{/each}}
+              </p>
+              <a href="/logs/{{this._id}}" class="btn btn-sm btn-primary">View</a>
+            </div>
+          </div>
+        </div>
+      {{/each}}
+    </div>
+  {{else}}
+    <div class="alert alert-info">No results found for "{{query}}"</div>
+  {{/if}}
+  
+{{else}}
+  <div class="alert alert-info">Enter a search term above</div>
+{{/if}}
+
+<a href="/logs" class="btn btn-secondary">Back to All Entries</a>

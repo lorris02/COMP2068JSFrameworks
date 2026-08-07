@@ -81,4 +81,24 @@ router.delete('/:id', async function(req, res, next) {
   }
 });
 
+// Search logs
+router.get('/search', async function(req, res, next) {
+  try {
+    var query = req.query.q;
+    var results = [];
+    
+    if (query) {
+      results = await Log.fuzzySearch(query);
+    }
+    
+    res.render('search-results', {
+      title: 'Search Results - TriggerLog',
+      query: query,
+      results: results
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
 module.exports = router;

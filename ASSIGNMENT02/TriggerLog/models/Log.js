@@ -1,5 +1,6 @@
 // Bring in mongoose
 const mongoose = require('mongoose');
+const mongooseFuzzySearching = require('mongoose-fuzzy-searching');
 
 // Set up what a log entry looks like
 const logSchema = new mongoose.Schema({
@@ -37,6 +38,11 @@ const logSchema = new mongoose.Schema({
   notes: String
 }, {
   timestamps: true
+});
+
+// Add fuzzy search on food names and symptom names
+logSchema.plugin(mongooseFuzzySearching, {
+  fields: ['foods.name', 'symptoms.name']
 });
 
 // Make the model so we can use it
