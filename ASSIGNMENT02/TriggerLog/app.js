@@ -53,4 +53,18 @@ app.use(function(err, req, res, next) {
   res.render('error');
 });
 
+// Register Handlebars helper for date formatting
+var hbs = require('hbs');
+hbs.registerHelper('formatDate', function(date) {
+  if (!date) return '';
+  var d = new Date(date);
+  return d.toLocaleDateString('en-US', { 
+    month: 'short', 
+    day: 'numeric', 
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit'
+  });
+});
+
 module.exports = app;

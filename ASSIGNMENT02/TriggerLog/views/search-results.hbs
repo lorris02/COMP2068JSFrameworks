@@ -13,18 +13,18 @@
   {{#if results.length}}
     <div class="row">
       {{#each results}}
-        <div class="col-md-6 mb-3">
-          <div class="card">
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100">
             <div class="card-body">
-              <h5>{{this.mealTime}} - {{this.date}}</h5>
+              <h5>{{this.mealTime}} - {{formatDate this.date}}</h5>
               <p><strong>Foods:</strong>
                 {{#each this.foods}}
-                  <span class="badge bg-secondary">{{this.name}}</span>
+                  <span class="badge-food">{{this.name}}</span>
                 {{/each}}
               </p>
               <p><strong>Symptoms:</strong>
                 {{#each this.symptoms}}
-                  <span class="badge bg-warning text-dark">{{this.name}} ({{this.severity}}/10)</span>
+                  <span class="badge-symptom">{{this.name}} ({{this.severity}}/10)</span>
                 {{/each}}
               </p>
               <a href="/logs/{{this._id}}" class="btn btn-sm btn-primary">View</a>
