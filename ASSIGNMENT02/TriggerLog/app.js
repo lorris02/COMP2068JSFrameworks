@@ -1,3 +1,4 @@
+require('dotenv').config();
 var createError = require('http-errors');
 var express = require('express');
 var path = require('path');
@@ -10,8 +11,10 @@ var logsRouter = require('./routes/logs');
 const mongoose = require('mongoose');
 var methodOverride = require('method-override');
 
-// Connect to MongoDB
-mongoose.connect('mongodb://localhost:27017/triggerlog')
+// Connect to MongoDB using either local host or cluster
+//couldnt set up the cluster earlier so i used local host set up
+mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/triggerlog')
+
   .then(() => console.log('MongoDB connected!'))
   .catch(err => console.log('MongoDB error:', err));
 var app = express();
