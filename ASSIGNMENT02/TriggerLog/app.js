@@ -13,7 +13,10 @@ var methodOverride = require('method-override');
 
 // Connect to MongoDB using either local host or cluster
 //couldnt set up the cluster earlier so i used local host set up
-mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/triggerlog')
+mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/triggerlog', {
+  useNewUrlParser: true,
+  useUnifiedTopology: true
+})
 
   .then(() => console.log('MongoDB connected!'))
   .catch(err => console.log('MongoDB error:', err));
