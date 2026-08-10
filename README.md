@@ -23,13 +23,7 @@ A food sensitivity and symptom tracking journal. Log what you eat, track your sy
 - **Search:** Mongoose Fuzzy Searching plugin
 - **Deployment:** Render
 
-## Installation
-
-I've consolidated the installation steps into a single, clear block for your README. Here's the updated section:
-
----
-
-## Installation
+Installation.
 
 1. **Clone the repository:**
 ```bash
