@@ -1,44 +1,69 @@
-<h1 class="mb-4">Search Results</h1>
-
-<form action="/logs/search" method="GET" class="mb-4">
-  <div class="input-group">
-    <input type="text" name="q" class="form-control" placeholder="Search foods or symptoms..." value="{{query}}">
-    <button type="submit" class="btn btn-primary">Search</button>
+<div class="page-heading">
+  <div>
+    <p class="section-kicker">Search</p>
+    <h1>Find an Entry</h1>
+    <p>Search by a food or symptom name.</p>
   </div>
+</div>
+
+<form action="/logs/search" method="GET" class="search-bar">
+  <i class="fa-solid fa-magnifying-glass search-icon"></i>
+  <input type="text" name="q" class="form-control" placeholder="Try “coffee” or “headache”..." value="{{query}}">
+  <button type="submit" class="btn btn-primary">Search</button>
 </form>
 
 {{#if query}}
-  <p>Showing results for: <strong>"{{query}}"</strong></p>
-  
+  <p class="results-label">Showing results for <strong>“{{query}}”</strong></p>
+
   {{#if results.length}}
-    <div class="row">
+    <div class="row g-3">
       {{#each results}}
         <div class="col-md-6 col-lg-4">
-          <div class="card h-100">
-            <div class="card-body">
-              <h5>{{this.mealTime}} - {{formatDate this.date}}</h5>
-              <p><strong>Foods:</strong>
-                {{#each this.foods}}
-                  <span class="badge-food">{{this.name}}</span>
-                {{/each}}
-              </p>
-              <p><strong>Symptoms:</strong>
-                {{#each this.symptoms}}
-                  <span class="badge-symptom">{{this.name}} ({{this.severity}}/10)</span>
-                {{/each}}
-              </p>
-              <a href="/logs/{{this._id}}" class="btn btn-sm btn-primary">View</a>
+          <article class="card entry-card h-100">
+            <div class="card-body d-flex flex-column">
+              <div class="entry-topline"></div>
+              <p class="entry-date">{{formatDate this.date}}</p>
+              <h5>{{this.mealTime}}</h5>
+
+              <div class="entry-section">
+                <span class="entry-label">Foods</span>
+                <div class="tag-list">
+                  {{#each this.foods}}
+                    <span class="badge-food">{{this.name}}</span>
+                  {{/each}}
+                </div>
+              </div>
+
+              <div class="entry-section">
+                <span class="entry-label">Symptoms</span>
+                <div class="tag-list">
+                  {{#each this.symptoms}}
+                    <span class="badge-symptom">{{this.name}} · {{this.severity}}/10</span>
+                  {{/each}}
+                </div>
+              </div>
+
+              <a href="/logs/{{this._id}}" class="btn btn-sm btn-soft mt-auto align-self-start">View Entry</a>
             </div>
-          </div>
+          </article>
         </div>
       {{/each}}
     </div>
   {{else}}
-    <div class="alert alert-info">No results found for "{{query}}"</div>
+    <div class="empty-state compact-empty">
+      <div class="empty-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+      <h4>No matches</h4>
+      <p>No entries were found for “{{query}}”.</p>
+    </div>
   {{/if}}
-  
 {{else}}
-  <div class="alert alert-info">Enter a search term above</div>
+  <div class="empty-state compact-empty">
+    <div class="empty-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+    <h4>Start with a search</h4>
+    <p>Enter a food or symptom above.</p>
+  </div>
 {{/if}}
 
-<a href="/logs" class="btn btn-secondary">Back to All Entries</a>
+<a href="/logs" class="text-link mt-4 d-inline-block">
+  <i class="fa-solid fa-arrow-left me-2"></i>Back to All Entries
+</a>

@@ -1,40 +1,69 @@
-<h1>{{#if log}}Edit{{else}}New{{/if}} Entry</h1>
-
-<form action="/logs{{#if log}}/{{log._id}}?_method=PUT{{/if}}" method="POST" class="card p-4">
+<div class="page-heading">
   <div>
-    <label>Date:</label>
-    <input type="date" name="date" value="{{#if log}}{{log.date}}{{/if}}">
+    <p class="section-kicker">Daily log</p>
+    <h1>{{#if log}}Edit{{else}}New{{/if}} Entry</h1>
+    <p>Add the main details. You can keep it short.</p>
+  </div>
+</div>
+
+<form action="/logs{{#if log}}/{{log._id}}?_method=PUT{{/if}}" method="POST" class="card form-card">
+  <div class="row g-3">
+    <div class="col-md-6">
+      <label class="form-label">Date</label>
+      <input type="date" name="date" value="{{#if log}}{{log.date}}{{/if}}" class="form-control">
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">Meal Time</label>
+      <select name="mealTime" class="form-select">
+        <option value="Breakfast">Breakfast</option>
+        <option value="Lunch">Lunch</option>
+        <option value="Dinner">Dinner</option>
+        <option value="Snack">Snack</option>
+        <option value="Other">Other</option>
+      </select>
+    </div>
+
+    <div class="col-12 form-section">
+      <div class="form-section-title">
+        <i class="fa-solid fa-utensils"></i>
+        Food
+      </div>
+      <div class="row g-2">
+        <div class="col-md-7">
+          <input type="text" name="foods[0][name]" placeholder="Food name" class="form-control">
+        </div>
+        <div class="col-md-5">
+          <input type="text" name="foods[0][quantity]" class="form-control" placeholder="Quantity">
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 form-section">
+      <div class="form-section-title">
+        <i class="fa-solid fa-heart-pulse"></i>
+        Symptoms
+      </div>
+      <div class="row g-2">
+        <div class="col-md-7">
+          <input type="text" name="symptoms[0][name]" placeholder="Symptom name" class="form-control">
+        </div>
+        <div class="col-md-5">
+          <input type="number" name="symptoms[0][severity]" class="form-control" placeholder="Severity 1-10" min="1" max="10">
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12">
+      <label class="form-label">Notes</label>
+      <textarea name="notes" class="form-control" rows="4" placeholder="Anything else worth remembering?"></textarea>
+    </div>
   </div>
 
-  <div>
-    <label class="form-label">Meal Time:</label>
-    <select name="mealTime" class="form-select">
-      <option value="Breakfast">Breakfast</option>
-      <option value="Lunch">Lunch</option>
-      <option value="Dinner">Dinner</option>
-      <option value="Snack">Snack</option>
-      <option value="Other">Other</option>
-    </select>
-  </div>
-
-  <div class="mb-3">
-    <label class="form-label">Foods:</label>
-    <input type="text" name="foods[0][name]" placeholder="Food name" class="form-control mb-2">
-    <input type="text" name="foods[0][quantity]" class="form-control" placeholder="Quantity">
-  </div>
-
-  <div class="mb-3">
-    <label class="form-label" >Symptoms:</label>
-    <input type="text" name="symptoms[0][name]" placeholder="Symptom name">
-    <input type="number" name="symptoms[0][severity]" class="form-control" placeholder="Severity 1-10" min="1" max="10">
-  </div>
-
-  <div>
-    <label class="form-label">Notes:</label>
-    <textarea name="notes" class="form-control" rows="3"></textarea>
-  </div>
-  <div class="d-flex gap-2" >
-  <button type="submit" class="btn btn-primary">Save</button>
-  <a href="/logs" class="btn btn-secondary">Cancel</a>
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary">
+      <i class="fa-solid fa-check me-2"></i>Save Entry
+    </button>
+    <a href="/logs" class="btn btn-light-secondary">Cancel</a>
   </div>
 </form>
