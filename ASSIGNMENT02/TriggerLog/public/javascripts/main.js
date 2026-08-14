@@ -21,3 +21,21 @@
     });
   }
 })();
+
+function showConfirm(button) {
+  const container = button.closest('.mt-auto');
+  const initialGroup = container.querySelector('.action-initial');
+  const confirmGroup = container.querySelector('.action-confirm');
+  
+  initialGroup.classList.add('d-none');
+  confirmGroup.classList.remove('d-none');
+}
+
+function hideConfirm(button) {
+  const container = button.closest('.mt-auto');
+  const initialGroup = container.querySelector('.action-initial');
+  const confirmGroup = container.querySelector('.action-confirm');
+  
+  confirmGroup.classList.add('d-none');
+  initialGroup.classList.remove('d-none');
+}

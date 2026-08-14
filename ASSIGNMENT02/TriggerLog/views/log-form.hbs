@@ -10,12 +10,15 @@
   <div class="row g-3">
     <div class="col-md-6">
       <label class="form-label">Date</label>
-      <input type="date" name="date" value="{{#if log}}{{log.date}}{{/if}}" class="form-control">
+      <input type="date" name="date" value="{{#if log}}{{formatDateInput log.date}}{{/if}}" class="form-control" required>
     </div>
 
     <div class="col-md-6">
       <label class="form-label">Meal Time</label>
       <select name="mealTime" class="form-select">
+        {{#if log}}
+          <option selected value="{{log.mealTime}}">{{log.mealTime}}</option>
+        {{/if}}
         <option value="Breakfast">Breakfast</option>
         <option value="Lunch">Lunch</option>
         <option value="Dinner">Dinner</option>
@@ -26,37 +29,35 @@
 
     <div class="col-12 form-section">
       <div class="form-section-title">
-        <i class="fa-solid fa-utensils"></i>
-        Food
+        <i class="fa-solid fa-utensils"></i> Food
       </div>
       <div class="row g-2">
         <div class="col-md-7">
-          <input type="text" name="foods[0][name]" placeholder="Food name" class="form-control">
+          <input type="text" name="foods[0][name]" placeholder="Food name" class="form-control" value="{{#if log}}{{log.foods.0.name}}{{/if}}">
         </div>
         <div class="col-md-5">
-          <input type="text" name="foods[0][quantity]" class="form-control" placeholder="Quantity">
+          <input type="text" name="foods[0][quantity]" class="form-control" placeholder="Quantity" value="{{#if log}}{{log.foods.0.quantity}}{{/if}}">
         </div>
       </div>
     </div>
 
     <div class="col-12 form-section">
       <div class="form-section-title">
-        <i class="fa-solid fa-heart-pulse"></i>
-        Symptoms
+        <i class="fa-solid fa-heart-pulse"></i> Symptoms
       </div>
       <div class="row g-2">
         <div class="col-md-7">
-          <input type="text" name="symptoms[0][name]" placeholder="Symptom name" class="form-control">
+          <input type="text" name="symptoms[0][name]" placeholder="Symptom name" class="form-control" value="{{#if log}}{{log.symptoms.0.name}}{{/if}}">
         </div>
         <div class="col-md-5">
-          <input type="number" name="symptoms[0][severity]" class="form-control" placeholder="Severity 1-10" min="1" max="10">
+          <input type="number" name="symptoms[0][severity]" class="form-control" placeholder="Severity 1-10" min="1" max="10" value="{{#if log}}{{log.symptoms.0.severity}}{{/if}}">
         </div>
       </div>
     </div>
 
     <div class="col-12">
       <label class="form-label">Notes</label>
-      <textarea name="notes" class="form-control" rows="4" placeholder="Anything else worth remembering?"></textarea>
+      <textarea name="notes" class="form-control" rows="4" placeholder="Anything else worth remembering?">{{#if log}}{{log.notes}}{{/if}}</textarea>
     </div>
   </div>
 

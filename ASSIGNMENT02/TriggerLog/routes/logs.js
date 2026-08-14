@@ -1,22 +1,16 @@
-// Bring in express and the Log model
 var express = require('express');
 var router = express.Router();
 var Log = require('../models/Log');
 
-// Show all logs
 router.get('/', async function(req, res, next) {
   try {
-    var logs = await Log.find().sort({ date: -1 }).lean();
-    res.render('logs', { 
-      title: 'All Entries - TriggerLog',
-      logs: logs
-    });
+    const logs = await Log.find().sort({ date: -1 }).lean();
+    res.render('logs', { logs: logs });
   } catch (err) {
     next(err);
   }
 });
 
-// Show the form to create a new log
 router.get('/new', function(req, res, next) {
   res.render('log-form', { 
     title: 'New Entry - TriggerLog',
@@ -24,10 +18,25 @@ router.get('/new', function(req, res, next) {
   });
 });
 
-// Save a new log to the database
 router.post('/', async function(req, res, next) {
   try {
-    var log = new Log(req.body);
+    const { date, mealTime, notes } = req.body;
+
+    const foods = (Array.isArray(req.body.foods) ? req.body.foods : [])
+      .filter(f => f && f.name && f.name.trim() !== '');
+
+    const symptoms = (Array.isArray(req.body.symptoms) ? req.body.symptoms : [])
+      .filter(s => s && s.name && s.name.trim() !== '')
+      .map(s => ({ ...s, severity: Number(s.severity) || 1 }));
+
+    const log = new Log({ 
+      date: date || new Date(), 
+      mealTime, 
+      notes, 
+      foods, 
+      symptoms 
+    });
+
     await log.save();
     res.redirect('/logs');
   } catch (err) {
@@ -35,16 +44,21 @@ router.post('/', async function(req, res, next) {
   }
 });
 
-// Search logs
 router.get('/search', async function(req, res, next) {
   try {
-    var query = req.query.q;
-    var results = [];
-    
-    if (query) {
-      results = await Log.fuzzySearch(query);
+    const query = req.query.q;
+    let results = [];
+
+    if (query && query.trim() !== '') {
+      results = await Log.find({
+        $or: [
+          { 'foods.name': { $regex: query, $options: 'i' } },
+          { 'symptoms.name': { $regex: query, $options: 'i' } },
+          { mealTime: { $regex: query, $options: 'i' } }
+        ]
+      }).sort({ date: -1 }).lean();
     }
-    
+
     res.render('search-results', {
       title: 'Search Results - TriggerLog',
       query: query,
@@ -55,7 +69,6 @@ router.get('/search', async function(req, res, next) {
   }
 });
 
-// Show a single log entry
 router.get('/:id', async function(req, res, next) {
   try {
     var log = await Log.findById(req.params.id).lean();
@@ -68,7 +81,6 @@ router.get('/:id', async function(req, res, next) {
   }
 });
 
-// Show edit form
 router.get('/:id/edit', async function(req, res, next) {
   try {
     var log = await Log.findById(req.params.id).lean();
@@ -81,17 +93,32 @@ router.get('/:id/edit', async function(req, res, next) {
   }
 });
 
-// Update a log entry
 router.put('/:id', async function(req, res, next) {
   try {
-    await Log.findByIdAndUpdate(req.params.id, req.body);
+    const { date, mealTime, notes } = req.body;
+
+    const foods = (Array.isArray(req.body.foods) ? req.body.foods : [])
+      .filter(f => f && f.name && f.name.trim() !== '');
+
+    const symptoms = (Array.isArray(req.body.symptoms) ? req.body.symptoms : [])
+      .filter(s => s && s.name && s.name.trim() !== '')
+      .map(s => ({ ...s, severity: Number(s.severity) || 1 }));
+
+    const updatedData = { 
+      date: date || new Date(), 
+      mealTime, 
+      notes, 
+      foods, 
+      symptoms 
+    };
+
+    await Log.findByIdAndUpdate(req.params.id, updatedData, { new: true, runValidators: true });
     res.redirect('/logs');
   } catch (err) {
     next(err);
   }
 });
 
-// Delete a log entry
 router.delete('/:id', async function(req, res, next) {
   try {
     await Log.findByIdAndDelete(req.params.id);
