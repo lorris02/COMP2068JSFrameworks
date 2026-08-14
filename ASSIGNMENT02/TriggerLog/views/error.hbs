@@ -1,3 +1,14 @@
-<h1>{{message}}</h1>
-<h2>{{error.status}}</h2>
-<pre>{{error.stack}}</pre>
+<div class="error-state">
+  <div class="error-code">{{error.status}}</div>
+  <h1>{{message}}</h1>
+  <p>Something went wrong while loading this page.</p>
+  <a href="/" class="btn btn-primary">Back Home</a>
+
+  {{#if error.stack}}
+    <details class="error-details">
+      <summary>Technical details</summary>
+      <pre>{{error.stack}}</pre>
+    </details>
+  {{/if}}
+</div>
+
