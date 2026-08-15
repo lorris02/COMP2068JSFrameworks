@@ -71,15 +71,11 @@ router.get('/search', async function(req, res, next) {
 
 router.get('/:id', async function(req, res, next) {
   try {
-    var log = await Log.findById(req.params.id).lean();
-    res.render('log-detail', { 
-      title: 'Entry Details - TriggerLog',
-      log: log
-    });
+    res.redirect('/logs');
   } catch (err) {
     next(err);
   }
-});
+})
 
 router.get('/:id/edit', async function(req, res, next) {
   try {

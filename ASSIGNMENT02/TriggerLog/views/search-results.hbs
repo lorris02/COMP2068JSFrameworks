@@ -43,7 +43,23 @@
                 </div>
               </div>
 
-              <a href="/logs/{{this._id}}" class="btn btn-sm btn-soft mt-auto align-self-start">View Entry</a>
+              <div class="mt-auto pt-2">
+               <div class="d-flex gap-2 action-initial">
+                  <a href="/logs/{{this._id}}/edit" class="btn btn-sm btn-soft">Edit</a>
+                    <button type="button" class="btn btn-sm btn-delete" onclick="showConfirm(this)">Delete</button>
+              </div>
+
+  <div class="d-flex align-items-center justify-content-between gap-2 action-confirm d-none mt-2 p-2 bg-light rounded border border-danger-subtle">
+    <span class="text-danger fw-semibold" style="font-size: 0.85rem;">Delete?</span>
+    <div class="d-flex gap-2">
+      <button type="button" class="btn btn-sm btn-light border" onclick="hideConfirm(this)">Cancel</button>
+      <form action="/logs/{{this._id}}?_method=DELETE" method="POST" class="m-0">
+        <button type="submit" class="btn btn-sm btn-danger">Confirm</button>
+      </form>
+    </div>
+  </div>
+</div>
+
             </div>
           </article>
         </div>
