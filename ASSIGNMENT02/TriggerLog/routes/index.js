@@ -1,18 +1,9 @@
-var express = require('express');
-var router = express.Router();
-var Log = require('../models/Log');
-
-// Home page with stats
-router.get('/', async function(req, res, next) {
+const express = require('express');
+const router = express.Router();
+const storage = require('../lib/storage');
+router.get('/', async (req, res, next) => {
   try {
-    var totalEntries = await Log.countDocuments();
-    res.render('index', { 
-      title: 'TriggerLog - Food Sensitivity Tracker',
-      totalEntries: totalEntries
-    });
-  } catch (err) {
-    next(err);
-  }
+    res.render('index', { title: 'TriggerLog - Food and Symptom Journal', totalEntries: await storage(req).count() });
+  } catch (error) { next(error); }
 });
-
 module.exports = router;

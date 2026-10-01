@@ -1,127 +1,61 @@
-var express = require('express');
-var router = express.Router();
-var Log = require('../models/Log');
+const express = require('express');
+const router = express.Router();
+const storage = require('../lib/storage');
+const { validate } = require('../lib/validation');
+const createError = require('http-errors');
 
-router.get('/', async function(req, res, next) {
-  try {
-    const logs = await Log.find().sort({ date: -1 }).lean();
-    res.render('logs', { logs: logs });
-  } catch (err) {
-    next(err);
-  }
+router.param('id', (req, res, next, id) => {
+  if (!/^[a-f0-9]{24}$/i.test(id)) return next(createError(400, 'Invalid entry ID.'));
+  next();
 });
-
-router.get('/new', function(req, res, next) {
-  res.render('log-form', { 
-    title: 'New Entry - TriggerLog',
-    log: null
-  });
+router.get('/', async (req, res, next) => {
+  try { res.render('logs', { title: 'Entries - TriggerLog', logs: await storage(req).list() }); }
+  catch (error) { next(error); }
 });
-
-router.post('/', async function(req, res, next) {
+router.get('/new', (req, res) => res.render('log-form', { title: 'New Entry - TriggerLog', editing: false }));
+router.get('/search', async (req, res, next) => {
   try {
-    const { date, mealTime, notes } = req.body;
-
-    const foods = (Array.isArray(req.body.foods) ? req.body.foods : [])
-      .filter(f => f && f.name && f.name.trim() !== '');
-
-    const symptoms = (Array.isArray(req.body.symptoms) ? req.body.symptoms : [])
-      .filter(s => s && s.name && s.name.trim() !== '')
-      .map(s => ({ ...s, severity: Number(s.severity) || 1 }));
-
-    const log = new Log({ 
-      date: date || new Date(), 
-      mealTime, 
-      notes, 
-      foods, 
-      symptoms 
+    if (req.query.q != null && typeof req.query.q !== 'string') throw createError(400, 'Use a text search.');
+    const query = (req.query.q || '').trim();
+    if (query.length > 100) throw createError(400, 'Use up to 100 characters for search.');
+    const needle = query.toLowerCase();
+    const results = query ? (await storage(req).list()).filter(log =>
+      [log.mealTime, ...log.foods.map(f => f.name), ...log.symptoms.map(s => s.name)].some(value => value.toLowerCase().includes(needle))) : [];
+    res.render('search-results', { title: 'Search - TriggerLog', query, results });
+  } catch (error) { next(error); }
+});
+router.get('/:id/edit', async (req, res, next) => {
+  try {
+    const log = await storage(req).find(req.params.id);
+    if (!log) throw createError(404, 'Entry not found.');
+    res.render('log-form', { title: 'Edit Entry - TriggerLog', log, editing: true });
+  } catch (error) { next(error); }
+});
+async function save(req, res, next) {
+  const editing = req.method === 'PUT';
+  let value;
+  try { value = validate(req.body); }
+  catch (error) {
+    return res.status(400).render('log-form', {
+      title: (editing ? 'Edit' : 'New') + ' Entry - TriggerLog', error: error.message, editing,
+      log: { ...req.body, _id: editing ? req.params.id : undefined }
     });
-
-    await log.save();
-    res.redirect('/logs');
-  } catch (err) {
-    next(err);
   }
-});
-
-router.get('/search', async function(req, res, next) {
   try {
-    const query = req.query.q;
-    let results = [];
-
-    if (query && query.trim() !== '') {
-      results = await Log.find({
-        $or: [
-          { 'foods.name': { $regex: query, $options: 'i' } },
-          { 'symptoms.name': { $regex: query, $options: 'i' } },
-          { mealTime: { $regex: query, $options: 'i' } }
-        ]
-      }).sort({ date: -1 }).lean();
+    if (editing) {
+      if (!await storage(req).update(req.params.id, value)) throw createError(404, 'Entry not found.');
+    } else {
+      await storage(req).create(value);
     }
-
-    res.render('search-results', {
-      title: 'Search Results - TriggerLog',
-      query: query,
-      results: results
-    });
-  } catch (err) {
-    next(err);
-  }
-});
-
-router.get('/:id', async function(req, res, next) {
+    res.redirect(303, '/logs');
+  } catch (error) { next(error); }
+}
+router.post('/', save);
+router.put('/:id', save);
+router.delete('/:id', async (req, res, next) => {
   try {
-    res.redirect('/logs');
-  } catch (err) {
-    next(err);
-  }
-})
-
-router.get('/:id/edit', async function(req, res, next) {
-  try {
-    var log = await Log.findById(req.params.id).lean();
-    res.render('log-form', { 
-      title: 'Edit Entry - TriggerLog',
-      log: log
-    });
-  } catch (err) {
-    next(err);
-  }
+    if (!await storage(req).remove(req.params.id)) throw createError(404, 'Entry not found.');
+    res.redirect(303, '/logs');
+  } catch (error) { next(error); }
 });
-
-router.put('/:id', async function(req, res, next) {
-  try {
-    const { date, mealTime, notes } = req.body;
-
-    const foods = (Array.isArray(req.body.foods) ? req.body.foods : [])
-      .filter(f => f && f.name && f.name.trim() !== '');
-
-    const symptoms = (Array.isArray(req.body.symptoms) ? req.body.symptoms : [])
-      .filter(s => s && s.name && s.name.trim() !== '')
-      .map(s => ({ ...s, severity: Number(s.severity) || 1 }));
-
-    const updatedData = { 
-      date: date || new Date(), 
-      mealTime, 
-      notes, 
-      foods, 
-      symptoms 
-    };
-
-    await Log.findByIdAndUpdate(req.params.id, updatedData, { new: true, runValidators: true });
-    res.redirect('/logs');
-  } catch (err) {
-    next(err);
-  }
-});
-
-router.delete('/:id', async function(req, res, next) {
-  try {
-    await Log.findByIdAndDelete(req.params.id);
-    res.redirect('/logs');
-  } catch (err) {
-    next(err);
-  }
-});
-
 module.exports = router;
