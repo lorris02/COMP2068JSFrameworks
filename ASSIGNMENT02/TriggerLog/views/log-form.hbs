@@ -1,21 +1,23 @@
 <div class="page-heading">
   <div>
     <p class="section-kicker">Daily log</p>
-    <h1>{{#if log}}Edit{{else}}New{{/if}} Entry</h1>
+    <h1>{{#if editing}}Edit{{else}}New{{/if}} Entry</h1>
     <p>Add the main details. You can keep it short.</p>
   </div>
 </div>
 
-<form action="/logs{{#if log}}/{{log._id}}?_method=PUT{{/if}}" method="POST" class="card form-card">
+<form action="/logs{{#if editing}}/{{log._id}}?_method=PUT{{/if}}" method="POST" class="card form-card">
+  <input type="hidden" name="csrfToken" value="{{csrfToken}}">
+  {{#if error}}<p class="alert alert-danger" role="alert">{{error}}</p>{{/if}}
   <div class="row g-3">
     <div class="col-md-6">
-      <label class="form-label">Date</label>
-      <input type="date" name="date" value="{{#if log}}{{formatDateInput log.date}}{{/if}}" class="form-control" required>
+      <label class="form-label" for="entry-date">Date</label>
+      <input type="date" id="entry-date" name="date" value="{{#if log}}{{formatDateInput log.date}}{{/if}}" class="form-control" required>
     </div>
 
     <div class="col-md-6">
-      <label class="form-label">Meal Time</label>
-      <select name="mealTime" class="form-select">
+      <label class="form-label" for="entry-mealTime">Meal Time</label>
+      <select id="entry-mealTime" name="mealTime" class="form-select">
         {{#if log}}
           <option selected value="{{log.mealTime}}">{{log.mealTime}}</option>
         {{/if}}
@@ -33,10 +35,10 @@
       </div>
       <div class="row g-2">
         <div class="col-md-7">
-          <input type="text" name="foods[0][name]" placeholder="Food name" class="form-control" value="{{#if log}}{{log.foods.0.name}}{{/if}}">
+          <input type="text" aria-label="Food name" maxlength="100" name="foods[0][name]" placeholder="Food name" class="form-control" value="{{#if log}}{{log.foods.0.name}}{{/if}}">
         </div>
         <div class="col-md-5">
-          <input type="text" name="foods[0][quantity]" class="form-control" placeholder="Quantity" value="{{#if log}}{{log.foods.0.quantity}}{{/if}}">
+          <input type="text" aria-label="Food quantity" maxlength="100" name="foods[0][quantity]" class="form-control" placeholder="Quantity" value="{{#if log}}{{log.foods.0.quantity}}{{/if}}">
         </div>
       </div>
     </div>
@@ -47,17 +49,17 @@
       </div>
       <div class="row g-2">
         <div class="col-md-7">
-          <input type="text" name="symptoms[0][name]" placeholder="Symptom name" class="form-control" value="{{#if log}}{{log.symptoms.0.name}}{{/if}}">
+          <input type="text" aria-label="Symptom name" maxlength="100" name="symptoms[0][name]" placeholder="Symptom name" class="form-control" value="{{#if log}}{{log.symptoms.0.name}}{{/if}}">
         </div>
         <div class="col-md-5">
-          <input type="number" name="symptoms[0][severity]" class="form-control" placeholder="Severity 1-10" min="1" max="10" value="{{#if log}}{{log.symptoms.0.severity}}{{/if}}">
+          <input type="number" aria-label="Symptom severity" step="1" name="symptoms[0][severity]" class="form-control" placeholder="Severity 1-10" min="1" max="10" value="{{#if log}}{{log.symptoms.0.severity}}{{/if}}">
         </div>
       </div>
     </div>
 
     <div class="col-12">
-      <label class="form-label">Notes</label>
-      <textarea name="notes" class="form-control" rows="4" placeholder="Anything else worth remembering?">{{#if log}}{{log.notes}}{{/if}}</textarea>
+      <label class="form-label" for="entry-notes">Notes</label>
+      <textarea maxlength="2000" id="entry-notes" name="notes" class="form-control" rows="4" placeholder="Anything else worth remembering?">{{#if log}}{{log.notes}}{{/if}}</textarea>
     </div>
   </div>
 

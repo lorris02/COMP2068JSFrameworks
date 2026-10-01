@@ -53,6 +53,7 @@
                 <div class="d-flex gap-2">
                   <button type="button" class="btn btn-sm btn-light border" onclick="hideConfirm(this)">Cancel</button>
                   <form action="/logs/{{this._id}}?_method=DELETE" method="POST" class="m-0">
+                    <input type="hidden" name="csrfToken" value="{{@root.csrfToken}}">
                     <button type="submit" class="btn btn-sm btn-danger">Confirm</button>
                   </form>
                 </div>

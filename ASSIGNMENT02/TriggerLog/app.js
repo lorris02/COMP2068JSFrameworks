@@ -22,7 +22,7 @@ hbs.registerHelper('formatDate', function(date) {
 hbs.registerHelper('formatDateInput', function(date) {
   if (!date) return '';
   var d = new Date(date);
-  return d.toISOString().substring(0,10);
+  return Number.isNaN(d.getTime()) ? '' : d.toISOString().substring(0,10);
 });
 
 var indexRouter = require('./routes/index');
